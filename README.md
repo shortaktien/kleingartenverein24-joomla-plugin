@@ -9,10 +9,11 @@ KGV24-Tenant eines Vereins an.
 
 - zentrale API-Einstellungen in der Joomla-Administration
 - tenant-gebundener API-Key als Bearer-Token
-- Verbindungstest gegen `/api/tenant/session`
+- Verbindungstest gegen den tenant-geschützten Endpunkt für freie Gärten
 - Joomla-Modul für freie Gärten, Arbeitseinsätze oder Versammlungen
 - Content-Tags für die Einbindung direkt in Beiträge
 - responsive und zugängliche Kartendarstellung
+- Anfrage-Button für freie Gärten mit konfigurierbarer Empfängeradresse
 - konfigurierbarer Joomla-Cache, standardmäßig zehn Minuten
 - deutsche und englische Sprachdateien
 
@@ -27,7 +28,7 @@ KGV24-Tenant eines Vereins an.
 
 1. `dist/pkg_kgv24-1.0.0.zip` in Joomla unter **System → Installieren → Erweiterungen** hochladen.
 2. Unter **Komponenten → KGV24** die Einstellungen öffnen.
-3. API-URL und API-Key speichern.
+3. API-Key und bei Bedarf die E-Mail-Adresse für Gartenanfragen speichern.
 4. Zur KGV24-Übersicht zurückkehren und **Verbindung testen** ausführen.
 5. Das Plugin **Inhalt – KGV24** aktivieren, wenn Content-Tags verwendet werden sollen.
 
@@ -43,6 +44,10 @@ Pro Modul kann ausgewählt werden:
 
 Das Modul kann mehrfach veröffentlicht und verschiedenen Template-Positionen
 oder Menüpunkten zugeordnet werden.
+
+Bei **freien Gärten** zeigt die Erweiterung einen Button „Anfrage senden“,
+der das E-Mail-Programm des Besuchers öffnet. Die Empfängeradresse wird unter
+**Komponenten → KGV24 → Einstellungen** gepflegt.
 
 ## Content-Tags
 
@@ -73,6 +78,12 @@ WordPress-Plugin:
 
 Sobald generische Integrationsendpunkte verfügbar sind, können die drei Pfade
 zentral in `src/lib_kgv24/src/ApiClient.php` umgestellt werden.
+
+Die Produktions-API-URL ist absichtlich fest auf
+`https://kleingartenverein24.de` eingestellt, damit Vereinsseiten nicht durch
+eine fehlerhafte URL-Konfiguration ausfallen. Für lokale Entwicklung oder
+Staging kann ein Administrator auf Serverebene die Umgebungsvariable
+`KGV24_API_BASE_URL` setzen; diese Option erscheint nicht in Joomla.
 
 ## Paketstruktur
 

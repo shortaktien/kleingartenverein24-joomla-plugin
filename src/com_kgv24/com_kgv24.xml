@@ -21,4 +21,7 @@
             <folder>tmpl</folder>
         </files>
     </administration>
+    <media destination="com_kgv24" folder="media">
+        <folder>css</folder>
+    </media>
 </extension>

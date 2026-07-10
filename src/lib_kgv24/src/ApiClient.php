@@ -9,6 +9,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Http\HttpFactory;
+use Joomla\CMS\Language\Text;
 use JsonException;
 use RuntimeException;
 
@@ -29,13 +30,13 @@ final class ApiClient
 
     public function testAuthentication(): array
     {
-        return $this->request('/api/tenant/session');
+        return $this->request(self::PATHS['vacant-plots']);
     }
 
     public function getItems(string $type): array
     {
         if (!isset(self::PATHS[$type])) {
-            throw new RuntimeException('Unbekannter KGV24-Datentyp.');
+            throw new RuntimeException($this->text('LIB_KGV24_UNKNOWN_TYPE'));
         }
 
         if ($this->cacheMinutes <= 0) {
@@ -60,7 +61,7 @@ final class ApiClient
     private function request(string $path): array
     {
         if (trim($this->token) === '') {
-            throw new RuntimeException('Bitte zuerst den KGV24 API-Key in den Einstellungen hinterlegen.');
+            throw new RuntimeException($this->text('LIB_KGV24_MISSING_TOKEN'));
         }
 
         $url = $this->normalisedBaseUrl() . '/' . ltrim($path, '/');
@@ -71,7 +72,7 @@ final class ApiClient
                 'Authorization' => 'Bearer ' . trim($this->token),
             ], 15);
         } catch (\Throwable $exception) {
-            throw new RuntimeException('Die KGV24 API ist momentan nicht erreichbar.', 0, $exception);
+            throw new RuntimeException($this->text('LIB_KGV24_API_UNAVAILABLE'), 0, $exception);
         }
 
         $data = [];
@@ -81,7 +82,7 @@ final class ApiClient
                 $decoded = json_decode((string) $response->body, true, 512, JSON_THROW_ON_ERROR);
                 $data = is_array($decoded) ? $decoded : [];
             } catch (JsonException $exception) {
-                throw new RuntimeException('Die KGV24 API hat keine gültige JSON-Antwort geliefert.', 0, $exception);
+                throw new RuntimeException($this->text('LIB_KGV24_API_INVALID_JSON'), 0, $exception);
             }
         }
 
@@ -89,10 +90,11 @@ final class ApiClient
             $message = $this->extractErrorMessage($data);
 
             if ($message === '' && in_array($response->code, [401, 403], true)) {
-                $message = 'Der KGV24 API-Key wurde abgelehnt oder der API-Zugriff ist nicht freigeschaltet.';
+                $message = $this->text('LIB_KGV24_API_FORBIDDEN');
             }
 
-            throw new RuntimeException($message !== '' ? $message : 'KGV24 API-Anfrage fehlgeschlagen (HTTP ' . $response->code . ').');
+            Language::load();
+            throw new RuntimeException($message !== '' ? $message : Text::sprintf('LIB_KGV24_API_HTTP_ERROR', $response->code));
         }
 
         return $data;
@@ -129,5 +131,12 @@ final class ApiClient
         }
 
         return '';
+    }
+
+    private function text(string $key): string
+    {
+        Language::load();
+
+        return Text::_($key);
     }
 }

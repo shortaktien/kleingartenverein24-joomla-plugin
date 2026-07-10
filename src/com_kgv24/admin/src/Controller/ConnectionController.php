@@ -11,6 +11,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
+use KGV24\Library\ApiConfig;
 use KGV24\Library\ApiClient;
 
 final class ConnectionController extends BaseController
@@ -25,7 +26,7 @@ final class ConnectionController extends BaseController
 
         $params = ComponentHelper::getParams('com_kgv24');
         $client = new ApiClient(
-            (string) $params->get('api_base_url', 'https://kleingartenverein24.de'),
+            ApiConfig::baseUrl(),
             (string) $params->get('api_token', ''),
             0
         );

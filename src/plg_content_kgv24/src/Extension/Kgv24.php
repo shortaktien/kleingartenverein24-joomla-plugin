@@ -10,6 +10,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\SubscriberInterface;
+use KGV24\Library\ApiConfig;
 use KGV24\Library\ApiClient;
 use KGV24\Library\Renderer;
 
@@ -40,7 +41,7 @@ final class Kgv24 extends CMSPlugin implements SubscriberInterface
 
         $params = ComponentHelper::getParams('com_kgv24');
         $client = new ApiClient(
-            (string) $params->get('api_base_url', 'https://kleingartenverein24.de'),
+            ApiConfig::baseUrl(),
             (string) $params->get('api_token', ''),
             max(0, (int) $params->get('cache_minutes', 10))
         );
@@ -50,13 +51,13 @@ final class Kgv24 extends CMSPlugin implements SubscriberInterface
             $pattern = '/\{' . preg_quote($tag, '/') . '(?:\s+limit\s*=\s*["\']?(\d+)["\']?)?\s*\}/i';
             $item->text = preg_replace_callback(
                 $pattern,
-                static function (array $matches) use ($client, $type, &$loaded): string {
+                static function (array $matches) use ($client, $type, &$loaded, $params): string {
                     $limit = isset($matches[1]) ? max(0, (int) $matches[1]) : 0;
 
                     try {
                         $loaded[$type] ??= $client->getItems($type);
 
-                        return Renderer::render($type, $loaded[$type], $limit);
+                        return Renderer::render($type, $loaded[$type], $limit, (string) $params->get('inquiry_email', ''));
                     } catch (\Throwable $exception) {
                         return Renderer::notice($exception->getMessage());
                     }

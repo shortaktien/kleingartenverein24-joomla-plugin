@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="library" method="upgrade">
     <name>lib_kgv24</name>
+    <libraryname>kgv24</libraryname>
     <author>Kleingartenverein24</author>
     <creationDate>2026-07</creationDate>
     <copyright>(C) 2026 Kleingartenverein24</copyright>
@@ -12,6 +13,7 @@
     <namespace path="src">KGV24\Library</namespace>
     <files>
         <folder>src</folder>
+        <folder>language</folder>
     </files>
     <media destination="lib_kgv24" folder="media">
         <folder>css</folder>
