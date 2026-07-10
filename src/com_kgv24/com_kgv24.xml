@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_KGV24</name>
+    <author>Kleingartenverein24</author>
+    <creationDate>2026-07</creationDate>
+    <copyright>(C) 2026 Kleingartenverein24</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>hallo@shortaktien.de</authorEmail>
+    <authorUrl>https://kleingartenverein24.de</authorUrl>
+    <version>1.0.0</version>
+    <description>COM_KGV24_XML_DESCRIPTION</description>
+    <namespace path="src">KGV24\Component\Kgv24</namespace>
+    <administration>
+        <menu link="index.php?option=com_kgv24">COM_KGV24</menu>
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>language</folder>
+            <folder>services</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+    </administration>
+</extension>

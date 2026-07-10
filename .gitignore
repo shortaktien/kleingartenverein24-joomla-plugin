@@ -1,0 +1,3 @@
+/build/package/
+/dist/*.zip
+.DS_Store

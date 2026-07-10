@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_KGV24</name>
+    <author>Kleingartenverein24</author>
+    <creationDate>2026-07</creationDate>
+    <copyright>(C) 2026 Kleingartenverein24</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>hallo@shortaktien.de</authorEmail>
+    <authorUrl>https://kleingartenverein24.de</authorUrl>
+    <version>1.0.0</version>
+    <description>MOD_KGV24_XML_DESCRIPTION</description>
+    <files>
+        <filename module="mod_kgv24">mod_kgv24.php</filename>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="content_type" type="list" default="vacant-plots" label="MOD_KGV24_CONTENT_TYPE">
+                    <option value="vacant-plots">MOD_KGV24_VACANT_PLOTS</option>
+                    <option value="work-assignments">MOD_KGV24_WORK_ASSIGNMENTS</option>
+                    <option value="meetings">MOD_KGV24_MEETINGS</option>
+                </field>
+                <field name="limit" type="number" default="0" min="0" step="1" label="MOD_KGV24_LIMIT" description="MOD_KGV24_LIMIT_DESC" filter="integer" />
+            </fieldset>
+            <fieldset name="advanced">
+                <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout" />
+                <field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+                <field name="cache" type="list" default="0" label="COM_MODULES_FIELD_CACHING_LABEL">
+                    <option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+                    <option value="1">JGLOBAL_USE_GLOBAL</option>
+                </field>
+                <field name="cache_time" type="number" default="900" label="COM_MODULES_FIELD_CACHE_TIME_LABEL" />
+                <field name="cachemode" type="hidden" default="static" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

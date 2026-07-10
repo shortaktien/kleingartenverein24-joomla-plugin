@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="content" method="upgrade">
+    <name>PLG_CONTENT_KGV24</name>
+    <author>Kleingartenverein24</author>
+    <creationDate>2026-07</creationDate>
+    <copyright>(C) 2026 Kleingartenverein24</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>hallo@shortaktien.de</authorEmail>
+    <authorUrl>https://kleingartenverein24.de</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_CONTENT_KGV24_XML_DESCRIPTION</description>
+    <namespace path="src">KGV24\Plugin\Content\Kgv24</namespace>
+    <files>
+        <folder plugin="kgv24">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+    </files>
+</extension>

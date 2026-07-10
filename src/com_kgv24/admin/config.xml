@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="api" label="COM_KGV24_CONFIG_API">
+        <field name="api_base_url" type="url" default="https://kleingartenverein24.de" label="COM_KGV24_API_URL" description="COM_KGV24_API_URL_DESC" required="true" filter="url" />
+        <field name="api_token" type="password" label="COM_KGV24_API_KEY" description="COM_KGV24_API_KEY_DESC" filter="raw" autocomplete="off" />
+        <field name="cache_minutes" type="number" default="10" min="0" max="1440" step="1" label="COM_KGV24_CACHE_MINUTES" description="COM_KGV24_CACHE_MINUTES_DESC" filter="integer" />
+    </fieldset>
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
+        <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox" validate="rules" component="com_kgv24" section="component" />
+    </fieldset>
+</config>
